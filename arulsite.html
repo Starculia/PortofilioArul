@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arul | Guitarist • Composer</title>
+  <meta name="description" content="Arul — guitarist, composer, and live performer. Listen, watch, and book."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0e14;          /* deep navy */
+      --elev:#121723;        /* card bg */
+      --text:#e6edf3;        /* primary text */
+      --muted:#94a3b8;       /* secondary text */
+      --brand:#22d3ee;       /* cyan accent */
+      --brand-2:#a78bfa;     /* purple accent */
+      --ring: 0 0 0 3px rgba(34, 211, 238, .35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;scroll-behavior:smooth}
+    body{font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;background:radial-gradient(1200px 1200px at 100% -10%,rgba(167,139,250,.18),transparent 60%),linear-gradient(180deg, #0b0e14 0%, #0b0e14 100%);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 22px}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.1rem;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#081018;font-weight:700;box-shadow:var(--shadow);transition:transform .15s ease, filter .2s ease}
+    .btn:hover{transform:translateY(-2px);filter:saturate(1.1)}
+    .btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.15)}
+    /* NAV */
+    header{position:sticky;top:0;z-index:40;background:rgba(11,14,20,.75);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.5px}
+    .logo .dot{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+    .links{display:flex;gap:1.1rem}
+    .links a{padding:.5rem .8rem;border-radius:12px;color:var(--muted)}
+    .links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:72px 0}
+    .badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35);color:#bff7ff;padding:.35rem .65rem;border-radius:999px;font-size:.8rem;font-weight:600}
+    h1{font-size:clamp(2.2rem, 3.6vw + 1rem, 4rem);line-height:1.05;margin:.6rem 0 1rem}
+    .sub{font-size:1.08rem;color:var(--muted);max-width:55ch}
+    .cta{display:flex;gap:.8rem;margin-top:1.2rem;flex-wrap:wrap}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero-art{position:relative;aspect-ratio:1/1.1;border-radius:var(--radius);overflow:hidden}
+    .blob{position:absolute;inset:-10%;background:radial-gradient(500px 400px at 20% 10%, rgba(34,211,238,.35), transparent 60%), radial-gradient(600px 520px at 120% 110%, rgba(167,139,250,.35), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0));filter:blur(20px)}
+    .grid{display:grid;gap:16px}
+    /* SECTIONS */
+    section{padding:56px 0}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .section-title h2{margin:0;font-size:1.6rem}
+    .section-title p{margin:0;color:var(--muted)}
+    /* MUSIC */
+    .tracks{display:grid;grid-template-columns:repeat(3, 1fr);gap:16px}
+    .track{padding:16px}
+    audio{width:100%;margin-top:10px}
+    .tag{display:inline-flex;gap:.4rem;align-items:center;font-size:.75rem;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:.25rem .5rem;border-radius:999px}
+    /* VIDEO */
+    .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden}
+    .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    /* GIGS */
+    .gigs{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    .list{display:grid;gap:10px}
+    .gig{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+    .gig small{color:var(--muted)}
+    .map{min-height:320px;border-radius:16px;overflow:hidden}
+    /* CONTACT */
+    form{display:grid;gap:12px}
+    input, textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;color:var(--text);font:inherit}
+    input:focus, textarea:focus{outline:none;box-shadow:var(--ring);border-color:transparent}
+    textarea{min-height:120px;resize:vertical}
+    /* FOOTER */
+    footer{padding:28px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.06)}
+    .socials{display:flex;gap:.8rem}
+    .chip{font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:.4rem .7rem;border-radius:999px}
+    /* RESPONSIVE */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr;gap:22px;padding:48px 0}
+      .tracks{grid-template-columns:1fr 1fr}
+      .gigs{grid-template-columns:1fr}
+    }
+    @media (max-width: 600px){
+      .links{display:none}
+      .tracks{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header>
+    <div class="container nav">
+      <div class="logo"><span class="dot"></span> <span>Arul</span></div>
+      <nav class="links">
+        <a href="#music">Music</a>
+        <a href="#video">Video</a>
+        <a href="#gigs">Gigs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="container hero">
+    <div>
+      <span class="badge">Live • Studio • Session</span>
+      <h1>Guitarist with a taste for <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">iridescent</span> tones.</h1>
+      <p class="sub">I play alt/rock with melodic leads, textured chords, and a touch of jazz harmony. Available for gigs, sessions, and collabs.</p>
+      <div class="cta">
+        <a class="btn" href="#music">Listen</a>
+        <a class="btn ghost" href="#contact">Book Me</a>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:.6rem;flex-wrap:wrap">
+        <span class="chip">Jakarta • Available 2025</span>
+        <span class="chip">Guitars: Strat • LP • Acoustic</span>
+        <span class="chip">DAW: Logic Pro</span>
+      </div>
+    </div>
+    <div class="card hero-art">
+      <div class="blob"></div>
+    </div>
+  </div>
+
+  <!-- MUSIC -->
+  <section id="music">
+    <div class="container">
+      <div class="section-title">
+        <h2>Featured Tracks</h2>
+        <p>Drop your MP3/WAV files below or swap the sources.</p>
+      </div>
+      <div class="tracks">
+        <div class="card track">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Scrumptious Sky</strong>
+            <span class="tag">Emaj • 78 BPM</span>
+          </div>
+          <audio controls>
+            <source src="assets/track1.mp3" type="audio/mpeg" />
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+        <div class="card track">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Iridescent Light</strong>
+            <span class="tag">C#min • 110 BPM</span>
+          </div>
+          <audio controls>
+            <source src="assets/track2.mp3" type="audio/mpeg" />
+          </audio>
+        </div>
+        <div class="card track">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Midnight Metro</strong>
+            <span class="tag">Dmaj9 • 92 BPM</span>
+          </div>
+          <audio controls>
+            <source src="assets/track3.mp3" type="audio/mpeg" />
+          </audio>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video">
+    <div class="container">
+      <div class="section-title">
+        <h2>Live at Skulfest</h2>
+        <p>Full performance — replace the YouTube link with yours.</p>
+      </div>
+      <div class="video card">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIGS -->
+  <section id="gigs">
+    <div class="container">
+      <div class="section-title">
+        <h2>Upcoming Gigs</h2>
+        <p>Catch me live. DM for private events.</p>
+      </div>
+      <div class="gigs">
+        <div class="list">
+          <div class="gig">
+            <div>
+              <strong>Jakarta Indie Night</strong><br>
+              <small>Fri • Oct 10, 2025 — M Bloc Live</small>
+            </div>
+            <a class="btn ghost" href="#">Tickets</a>
+          </div>
+          <div class="gig">
+            <div>
+              <strong>Bandung Rooftop Session</strong><br>
+              <small>Sat • Nov 8, 2025 — Braga</small>
+            </div>
+            <a class="btn ghost" href="#">Details</a>
+          </div>
+          <div class="gig">
+            <div>
+              <strong>Surabaya Soundcheck</strong><br>
+              <small>Sun • Dec 14, 2025 — Tunjungan</small>
+            </div>
+            <a class="btn ghost" href="#">RSVP</a>
+          </div>
+        </div>
+        <div class="map card">
+          <!-- Optional: drop in a Google Maps embed -->
+          <iframe title="Map" width="100%" height="100%" frameborder="0" style="border:0" loading="lazy" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7926.401!2d106.801!3d-6.244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sJakarta!5e0!3m2!1sen!2sid!4v1710000000000"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Booking / Collab</h2>
+        <p>Tell me about the gig, session, or project.</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <form name="contact" onsubmit="event.preventDefault(); alert('Thanks! I\'ll get back ASAP.'); this.reset();">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <input required placeholder="Your name" name="name" />
+            <input required type="email" placeholder="Email" name="email" />
+          </div>
+          <input placeholder="Subject (optional)" name="subject" />
+          <textarea required placeholder="Message"></textarea>
+          <div style="display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap">
+            <div style="display:flex;gap:.5rem;align-items:center">
+              <span class="tag">Response ~24h</span>
+              <span class="tag">Based in Jakarta</span>
+            </div>
+            <button class="btn" type="submit">Send</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> Arul — All rights reserved.</div>
+      <div class="socials">
+        <a class="chip" href="https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.instagram.com/stillrama/">Instagram</a>
+        <a class="chip" href="#">YouTube</a>
+        <a class="chip" href="#">Spotify</a>
+        <a class="chip" href="#">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
